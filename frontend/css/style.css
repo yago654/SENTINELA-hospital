@@ -1,13 +1,17 @@
-* {
+/* Correção: substituído '-' por '*' (seletor universal) */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(135deg, #050505, #0a0a0a);
+  background: linear-gradient(135deg, #050505, #141414);
   color: #2c3e50;
   margin: 0;
   padding: 20px;
+  min-height: 100vh; /* Garante que o fundo cubra a tela toda */
 
   /* Animação do fundo */
   animation: fundoEntrada 1s ease;
@@ -17,17 +21,18 @@ body {
   width: 100%;
   max-width: 900px;
   margin: 30px auto;
-  background: white;
+  background: #ffffff;
   padding: 30px;
   border-radius: 16px;
 
-  box-shadow: 0 10px 35px rgb(255, 221, 2);
+  /* Ajustado para rgba para criar um brilho amarelo suave em vez de uma borda dura */
+  box-shadow: 0 10px 35px rgba(255, 221, 2, 0.35);
 
   /* Entrada do container */
   animation: aparecer 0.8s ease-out;
 }
 
-/* Campos */
+/* CAMPOS */
 
 input,
 select,
@@ -50,6 +55,7 @@ button {
 input:hover,
 select:hover,
 textarea:hover {
+  border-color: #9ca3af;
   transform: translateY(-2px);
 }
 
@@ -60,10 +66,10 @@ textarea:focus {
   border-color: #3498db;
 
   box-shadow:
-    0 0 0 3px rgba(52, 152, 219, 0.15),
-    0 5px 15px rgba(52, 152, 219, 0.08);
+    0 0 0 3px rgba(52, 152, 219, 0.2),
+    0 5px 15px rgba(52, 152, 219, 0.1);
 
-  transform: scale(1.01);
+  transform: translateY(-1px);
 }
 
 textarea {
@@ -75,7 +81,7 @@ textarea {
 
 button {
   background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
+  color: #ffffff;
   border: none;
   cursor: pointer;
   font-weight: bold;
@@ -90,14 +96,12 @@ button {
 
 button:hover {
   background: linear-gradient(135deg, #2980b9, #21618c);
-
-  transform: translateY(-3px) scale(1.01);
-
+  transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(41, 128, 185, 0.35);
 }
 
 button:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 /* CARDS */
@@ -107,7 +111,7 @@ button:active {
   padding: 20px;
   margin: 18px 0;
   border-radius: 14px;
-  background: white;
+  background: #ffffff;
 
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 
@@ -121,9 +125,7 @@ button:active {
 
 .card:hover {
   transform: translateY(-6px);
-
-  box-shadow:
-    0 12px 25px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
 }
 
 /* STATUS */
@@ -157,50 +159,42 @@ button:active {
 
 /* ANIMAÇÕES */
 
-/* Entrada do site */
 @keyframes fundoEntrada {
   from {
     opacity: 0;
   }
-
   to {
     opacity: 1;
   }
 }
 
-/* Entrada principal */
 @keyframes aparecer {
   from {
     opacity: 0;
     transform: translateY(30px) scale(0.98);
   }
-
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-/* Entrada dos cards */
 @keyframes cardEntrada {
   from {
     opacity: 0;
     transform: translateY(20px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Entrada dos status */
 @keyframes statusEntrada {
   from {
     opacity: 0;
     transform: scale(0.7);
   }
-
   to {
     opacity: 1;
     transform: scale(1);
@@ -232,7 +226,7 @@ button:active {
   }
 }
 
-/* Respeita usuários que preferem menos animação */
+/* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
   *,
