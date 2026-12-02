@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Sistema Hospitalar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main class="content">
+    <a href="index.html">⬅️ Voltar para o login</a>
+    <button type="button" class="btn-almoxerifato" onclick="window.location.href='almoxarifado.html'">
+      📦 Acessar Almoxarifado
+    </button>
+    <h2>Cadastro de usuário</h2>
+
+    <form id="formUsuario">
+      <input type="text" id="usuario" placeholder="Nome de usuário (login)" required>
+
+      <input type="password" id="senha" placeholder="Senha" minlength="4" required>
+
+      <select id="tipo" required>
+        <option value="">Selecione o setor</option>
+        <option value="atendimento">Atendimento</option>
+        <option value="triagem">Triagem</option>
+        <option value="medico">Médico</option>
+      </select>
+
+      <button type="submit" id="btnCadastrar">
+        Cadastrar usuário
+      </button>
+
+      <p id="mensagem" role="status"></p>
+    </form>
+
+    <hr>
+
+    <h2>Usuários cadastrados</h2>
+    <button type="button" id="btnAtualizar">Atualizar lista</button>
+    <div id="listaUsuarios"></div>
+  </main>
+
+  <script>
+    const formulario = document.getElementById("formUsuario");
+    const campoUsuario = document.getElementById("usuario");
+    const campoSenha = document.getElementById("senha");
+    const campoTipo = document.getElementById("tipo");
+    const mensagem = document.getElementById("mensagem");
+    const lista = document.getElementById("listaUsuarios");
+    const botao = document.getElementById("btnCadastrar");
+
+    function mostrarMensagem(texto, erro = false) {
+      mensagem.textContent = texto;
+      mensagem.style.color = erro ? "red" : "green";
+    }
+
+    async function carregarUsuarios() {
+      lista.replaceChildren();
+
+      try {
+        const resposta = await fetch("/usuarios");
+        const usuarios = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(usuarios.erro || "Erro ao carregar usuários.");
+        }
+
+        if (!Array.isArray(usuarios) || usuarios.length === 0) {
+          lista.textContent = "Nenhum usuário cadastrado.";
+          return;
+        }
+
+        usuarios.forEach(usuario => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const nome = document.createElement("p");
+          nome.textContent = "Usuário: " + usuario.usuario;
+
+          const setor = document.createElement("p");
+          setor.textContent = "Setor: " + usuario.tipo;
+
+          card.append(nome, setor);
+          lista.appendChild(card);
+        });
+      } catch (erro) {
+        lista.textContent = erro.message;
+      }
+    }
+
+    formulario.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const usuario = campoUsuario.value.trim();
+      const senha = campoSenha.value;
+      const tipo = campoTipo.value;
+
+      if (!usuario || !senha || !tipo) {
+        mostrarMensagem("Preencha todos os campos.", true);
+        return;
+      }
+
+      botao.disabled = true;
+      botao.textContent = "Salvando...";
+
+      try {
+        const resposta = await fetch("/usuarios", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ usuario, senha, tipo })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(dados.erro || "Não foi possível cadastrar.");
+        }
+
+        mostrarMensagem(dados.mensagem || "Usuário salvo com sucesso!");
+        formulario.reset();
+
+        await carregarUsuarios();
+      } catch (erro) {
+        mostrarMensagem(erro.message, true);
+      } finally {
+        botao.disabled = false;
+        botao.textContent = "Cadastrar usuário";
+      }
+    });
+
+    document.getElementById("btnAtualizar")
+      .addEventListener("click", carregarUsuarios);
+
+    carregarUsuarios();
+  </script>
+</body>
+
+</html>

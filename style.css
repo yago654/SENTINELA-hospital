@@ -1,0 +1,245 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #050505, #0a0a0a);
+  color: #2c3e50;
+  margin: 0;
+  padding: 20px;
+
+  /* Animação do fundo */
+  animation: fundoEntrada 1s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+
+  box-shadow: 0 10px 35px rgb(255, 221, 2);
+
+  /* Entrada do container */
+  animation: aparecer 0.8s ease-out;
+}
+
+/* Campos */
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  padding: 13px 15px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 16px;
+  font-family: inherit;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  transform: translateY(-2px);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #3498db;
+
+  box-shadow:
+    0 0 0 3px rgba(52, 152, 219, 0.15),
+    0 5px 15px rgba(52, 152, 219, 0.08);
+
+  transform: scale(1.01);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* BOTÃO */
+
+button {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+
+  box-shadow: 0 4px 10px rgba(41, 128, 185, 0.25);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #2980b9, #21618c);
+
+  transform: translateY(-3px) scale(1.01);
+
+  box-shadow: 0 8px 20px rgba(41, 128, 185, 0.35);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* CARDS */
+
+.card {
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+  background: white;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  /* Animação de entrada */
+  animation: cardEntrada 0.6s ease both;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+
+  box-shadow:
+    0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* STATUS */
+
+.verde,
+.amarelo,
+.vermelho {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+
+  animation: statusEntrada 0.5s ease;
+}
+
+.verde {
+  background: #d1fae5;
+  color: #166534;
+}
+
+.amarelo {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.vermelho {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ANIMAÇÕES */
+
+/* Entrada do site */
+@keyframes fundoEntrada {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Entrada principal */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Entrada dos cards */
+@keyframes cardEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Entrada dos status */
+@keyframes statusEntrada {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    margin: 10px auto;
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 15px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
+
+/* Respeita usuários que preferem menos animação */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

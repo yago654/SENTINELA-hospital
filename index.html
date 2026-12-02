@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login - Sistema Hospitalar</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <main class="container-index">
+
+    <h2>🏥 Sistema Hospitalar</h2>
+
+    <p>Acesse sua conta para continuar</p>
+
+    <form id="formLogin">
+
+      <input
+        id="usuario"
+        name="usuario"
+        type="text"
+        placeholder="Usuário"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        id="senha"
+        name="senha"
+        type="password"
+        placeholder="Senha"
+        autocomplete="current-password"
+        required
+      >
+
+      <div
+        id="mensagem"
+        class="mensagem"
+        role="alert"
+      ></div>
+
+      <button id="btnLogin" type="submit">
+        Entrar
+      </button>
+
+    </form>
+
+  </main>
+
+  <script>
+    const formLogin = document.getElementById("formLogin");
+    const campoUsuario = document.getElementById("usuario");
+    const campoSenha = document.getElementById("senha");
+    const btnLogin = document.getElementById("btnLogin");
+    const mensagem = document.getElementById("mensagem");
+
+    function mostrarMensagem(texto, tipo = "erro") {
+      mensagem.textContent = texto;
+      mensagem.className = "mensagem " + tipo;
+    }
+
+    formLogin.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const usuario = campoUsuario.value.trim();
+      const senha = campoSenha.value;
+
+      if (!usuario || !senha) {
+        mostrarMensagem("Preencha o usuário e a senha.");
+        return;
+      }
+
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Verificando...";
+
+      mensagem.textContent = "";
+      mensagem.className = "mensagem";
+
+      try {
+        const resposta = await fetch("/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            usuario,
+            senha
+          })
+        });
+
+        const data = await resposta.json().catch(() => ({}));
+
+        if (!resposta.ok) {
+          mostrarMensagem(
+            resposta.status === 401
+              ? "Usuário ou senha incorretos."
+              : data.erro || "Erro ao realizar login."
+          );
+
+          return;
+        }
+
+        const paginas = {
+          triagem: "triagem.html",
+          medico: "medico.html",
+          atendimento: "atendimento.html"
+        };
+
+        const destino = paginas[data.tipo];
+
+        if (!destino) {
+          mostrarMensagem(
+            "Perfil de usuário inválido ou sem página configurada."
+          );
+
+          return;
+        }
+
+        window.location.href = destino;
+
+      } catch (error) {
+        mostrarMensagem(
+          "Erro de conexão. Verifique se o servidor está funcionando."
+        );
+
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Entrar";
+      }
+    });
+
+    // Atalho Ctrl + Alt + A para abrir a página administrativa
+    window.addEventListener("keydown", function(event) {
+      if (
+        event.ctrlKey &&
+        event.altKey &&
+        event.key.toLowerCase() === "a"
+      ) {
+        event.preventDefault();
+        window.location.href = "admin.html";
+      }
+    });
+  </script>
+
+</body>
+</html>
