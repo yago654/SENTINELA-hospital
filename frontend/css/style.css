@@ -1,75 +1,406 @@
-/* Correção: substituído '-' por '*' (seletor universal) */
+
+/* =====================================================
+   SISTEMA HOSPITALAR — DESIGN PROFISSIONAL
+   ===================================================== */
+
+/* 1. CONFIGURAÇÕES GERAIS */
+
+:root {
+  --primary: #087e8b;
+  --primary-dark: #06636e;
+  --primary-light: #d9f3f3;
+
+  --secondary: #16324f;
+  --background: #f3f7fa;
+  --surface: #ffffff;
+
+  --text: #243447;
+  --text-light: #718096;
+
+  --border: #e2eaf0;
+
+  --success: #16a36a;
+  --success-bg: #d9f8e9;
+
+  --warning: #d99416;
+  --warning-bg: #fff1cf;
+
+  --danger: #dc4545;
+  --danger-bg: #ffe1e1;
+
+  --info: #3478d4;
+  --info-bg: #e0edff;
+
+  --radius: 14px;
+
+  --shadow:
+    0 5px 20px rgba(27, 54, 75, 0.07);
+
+  --transition: 0.3s ease;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(135deg, #050505, #141414);
-  color: #2c3e50;
-  margin: 0;
-  padding: 20px;
-  min-height: 100vh; /* Garante que o fundo cubra a tela toda */
+html {
+  scroll-behavior: smooth;
+}
 
-  /* Animação do fundo */
-  animation: fundoEntrada 1s ease;
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  color: var(--text);
+  background: var(--background);
+
+  animation: fadeIn 0.7s ease;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+h1, h2, h3, h4 {
+  color: var(--secondary);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+
+/* 2. ESTRUTURA PRINCIPAL */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  animation: slideUp 0.6s ease;
 }
 
 .container {
   width: 100%;
-  max-width: 900px;
-  margin: 30px auto;
-  background: #ffffff;
+  max-width: 1250px;
+  margin: 20px auto;
+
   padding: 30px;
-  border-radius: 16px;
 
-  /* Ajustado para rgba para criar um brilho amarelo suave em vez de uma borda dura */
-  box-shadow: 0 10px 35px rgba(255, 221, 2, 0.35);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
 
-  /* Entrada do container */
-  animation: aparecer 0.8s ease-out;
+  box-shadow: var(--shadow);
+
+  animation: containerEntrada 0.7s ease;
 }
 
-/* CAMPOS */
+
+/* 3. MENU LATERAL */
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+
+  padding: 25px 16px;
+
+  background: linear-gradient(
+    180deg,
+    #16324f,
+    #10283e
+  );
+
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 5px 0 20px rgba(0, 0, 0, 0.08);
+
+  animation: sidebarEntrada 0.6s ease;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 12px 30px;
+
+  font-size: 21px;
+  font-weight: bold;
+  color: white;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+  background: var(--primary);
+
+  font-size: 24px;
+}
+
+.sidebar-title {
+  margin: 20px 12px 10px;
+
+  color: #9cb4c7;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 15px;
+  margin: 4px 0;
+
+  color: #c6d5e1;
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: white;
+  background: rgba(20, 171, 178, 0.2);
+  transform: translateX(4px);
+}
+
+.nav-link.active {
+  border-left: 3px solid #38d6c5;
+}
+
+
+/* 4. CABEÇALHO */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 18px 25px;
+  margin-bottom: 25px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.topbar p {
+  margin: 5px 0 0;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--primary-light);
+  color: var(--primary);
+
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+
+/* 5. CARDS E INDICADORES */
+
+.card,
+.stat-card {
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  padding: 23px;
+  margin: 18px 0;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+
+  animation: cardEntrada 0.6s ease both;
+}
+
+.card:hover,
+.stat-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 12px 28px rgba(27, 54, 75, 0.12);
+}
+
+.card h2,
+.card h3 {
+  margin-bottom: 15px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+
+  width: 85px;
+  height: 85px;
+
+  right: -25px;
+  bottom: -30px;
+
+  border-radius: 50%;
+  background: var(--primary-light);
+  opacity: 0.7;
+}
+
+.stat-card .stat-label {
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.stat-card .stat-value {
+  display: block;
+
+  margin: 12px 0;
+
+  color: var(--secondary);
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.stat-icon {
+  display: inline-grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--primary);
+  background: var(--primary-light);
+
+  border-radius: 12px;
+}
+
+
+/* 6. FORMULÁRIOS E CADASTROS */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary);
+}
 
 input,
 select,
-textarea,
-button {
+textarea {
   width: 100%;
-  padding: 13px 15px;
-  margin-top: 10px;
+  min-height: 46px;
+
+  padding: 12px 15px;
+
+  color: var(--text);
+  background: #fbfdff;
+
+  border: 1px solid #d5e0e8;
   border-radius: 10px;
-  border: 1px solid #d1d5db;
-  font-size: 16px;
+
+  outline: none;
   font-family: inherit;
+  font-size: 15px;
 
   transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.2s ease;
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
 }
 
 input:hover,
 select:hover,
 textarea:hover {
-  border-color: #9ca3af;
-  transform: translateY(-2px);
+  border-color: #9cbfc5;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  outline: none;
-  border-color: #3498db;
+  background: white;
+  border-color: var(--primary);
 
   box-shadow:
-    0 0 0 3px rgba(52, 152, 219, 0.2),
-    0 5px 15px rgba(52, 152, 219, 0.1);
-
-  transform: translateY(-1px);
+    0 0 0 4px rgba(8, 126, 139, 0.12);
 }
 
 textarea {
@@ -77,102 +408,354 @@ textarea {
   resize: vertical;
 }
 
-/* BOTÃO */
+input::placeholder,
+textarea::placeholder {
+  color: #a4b2bf;
+}
 
-button {
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: #ffffff;
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+
+/* 7. BOTÕES */
+
+button,
+.btn {
+  min-height: 43px;
+
+  padding: 11px 19px;
+
   border: none;
-  cursor: pointer;
-  font-weight: bold;
+  border-radius: 10px;
 
-  box-shadow: 0 4px 10px rgba(41, 128, 185, 0.25);
+  color: white;
+  background: var(--primary);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
 
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
-    background 0.3s ease;
+    background 0.2s ease;
 }
 
-button:hover {
-  background: linear-gradient(135deg, #2980b9, #21618c);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(41, 128, 185, 0.35);
+button:hover,
+.btn:hover {
+  background: var(--primary-dark);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 15px rgba(8, 126, 139, 0.22);
 }
 
-button:active {
-  transform: scale(0.98);
+button:active,
+.btn:active {
+  transform: scale(0.97);
 }
 
-/* CARDS */
-
-.card {
-  border: 1px solid #e5e7eb;
-  padding: 20px;
-  margin: 18px 0;
-  border-radius: 14px;
-  background: #ffffff;
-
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-
-  /* Animação de entrada */
-  animation: cardEntrada 0.6s ease both;
+.btn-secondary {
+  background: #e8eff4;
+  color: var(--secondary);
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+.btn-secondary:hover {
+  background: #d9e4ec;
 }
 
-/* STATUS */
+.btn-danger {
+  background: var(--danger);
+}
+
+.btn-danger:hover {
+  background: #b92e2e;
+}
+
+.btn-success {
+  background: var(--success);
+}
+
+.btn-success:hover {
+  background: #108454;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+
+/* 8. TABELAS */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+
+  margin: 20px 0;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  min-width: 650px;
+
+  border-collapse: collapse;
+  background: white;
+}
+
+thead {
+  background: #eef5f8;
+}
+
+th {
+  padding: 15px;
+
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: bold;
+  text-align: left;
+
+  white-space: nowrap;
+}
+
+td {
+  padding: 15px;
+
+  font-size: 14px;
+
+  border-top: 1px solid var(--border);
+}
+
+tbody tr {
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #f2f9fa;
+}
+
+
+/* 9. STATUS DOS PACIENTES */
 
 .verde,
 .amarelo,
-.vermelho {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 14px;
+.vermelho,
+.azul,
+.cinza {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 7px 12px;
+
+  border-radius: 30px;
+
+  font-size: 12px;
   font-weight: bold;
 
   animation: statusEntrada 0.5s ease;
 }
 
 .verde {
-  background: #d1fae5;
-  color: #166534;
+  color: #117347;
+  background: var(--success-bg);
 }
 
 .amarelo {
-  background: #fef3c7;
-  color: #92400e;
+  color: #996208;
+  background: var(--warning-bg);
 }
 
 .vermelho {
-  background: #fee2e2;
-  color: #991b1b;
+  color: #a62d2d;
+  background: var(--danger-bg);
 }
 
-/* ANIMAÇÕES */
+.azul {
+  color: #245ba4;
+  background: var(--info-bg);
+}
 
-@keyframes fundoEntrada {
+.cinza {
+  color: #536477;
+  background: #e8edf1;
+}
+
+
+/* 10. PACIENTES */
+
+.patient-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 16px;
+
+  background: #fbfdff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  transition: var(--transition);
+}
+
+.patient-card:hover {
+  border-color: var(--primary);
+  background: #f1fafa;
+  transform: translateX(3px);
+}
+
+.patient-info h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.patient-info p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+
+/* 11. FILTROS E PESQUISA */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  flex: 1;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+
+/* 12. NOTIFICAÇÕES */
+
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 15px;
+  margin: 12px 0;
+
+  background: #f4f9fc;
+  border-left: 4px solid var(--info);
+
+  border-radius: 8px;
+
+  animation: slideUp 0.5s ease;
+}
+
+.notification.warning {
+  border-left-color: var(--warning);
+}
+
+.notification.success {
+  border-left-color: var(--success);
+}
+
+.notification.danger {
+  border-left-color: var(--danger);
+}
+
+
+/* 13. MODAIS */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(12, 32, 48, 0.55);
+  backdrop-filter: blur(5px);
+
+  animation: fadeIn 0.25s ease;
+}
+
+.modal {
+  width: 100%;
+  max-width: 550px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 28px;
+
+  background: white;
+  border-radius: 18px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+  animation: modalEntrada 0.35s ease;
+}
+
+
+/* 14. ANIMAÇÕES */
+
+@keyframes fadeIn {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
 }
 
-@keyframes aparecer {
+@keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(30px) scale(0.98);
+    transform: translateY(25px);
   }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sidebarEntrada {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes containerEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.98);
+  }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -184,56 +767,200 @@ button:active {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+@keyframes modalEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes statusEntrada {
   from {
     opacity: 0;
-    transform: scale(0.7);
+    transform: scale(0.85);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
   }
 }
 
-/* RESPONSIVO */
 
-@media (max-width: 600px) {
-  body {
-    padding: 10px;
-  }
+/* 15. CARREGAMENTO */
 
-  .container {
-    margin: 10px auto;
-    padding: 20px;
-    border-radius: 12px;
-  }
+.loading {
+  width: 35px;
+  height: 35px;
 
-  input,
-  select,
-  textarea,
-  button {
-    font-size: 15px;
-  }
+  border: 4px solid #dce9ed;
+  border-top-color: var(--primary);
+  border-radius: 50%;
 
-  .card {
-    padding: 15px;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-/* ACESSIBILIDADE */
+
+/* 16. RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .brand {
+    padding-bottom: 12px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    padding: 10px;
+  }
+
+  .main-content {
+    padding: 12px;
+  }
+
+  .container {
+    padding: 18px;
+    margin: 10px auto;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card .stat-value {
+    font-size: 24px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* 17. ACESSIBILIDADE */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(8, 126, 139, 0.45);
+  outline-offset: 3px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* 18. IMPRESSÃO */
+
+@media print {
+  .sidebar,
+  .topbar,
+  button,
+  .filters {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .container,
+  .card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+
+  .main-content {
+    padding: 0;
   }
 }
