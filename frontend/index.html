@@ -1,22 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Hospital São João</title>
+  <style>
+    /* ==============================
+       CONFIGURAÇÕES GERAIS (PADRÃO DO SISTEMA)
+    ============================== */
+    :root {
+      --primary: #6d28d9;
+      --primary-dark: #5b21b6;
+      --primary-light: #ede9fe;
+      --green: #16a34a;
+      --red: #dc2626;
+      --dark: #1e293b;
+      --gray: #64748b;
+      --light: #f1f5f9;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    }
 
-  <title>Login - Sistema Hospitalar</title>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  <link rel="stylesheet" href="css/style.css">
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f6fa;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* ==============================
+       CARD DE LOGIN
+    ============================== */
+    .container-index {
+      background: var(--white);
+      width: 100%;
+      max-width: 410px;
+      padding: 36px 30px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .container-index h2 {
+      font-size: 23px;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .container-index p {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+
+    /* ==============================
+       FORMULÁRIO E INPUTS
+    ============================== */
+    #formLogin {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--dark);
+      background: var(--white);
+      outline: none;
+      transition: .2s;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, .12);
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    .toggle-senha {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--gray);
+      padding: 4px;
+      width: auto;
+      margin: 0;
+    }
+
+    .toggle-senha:hover {
+      color: var(--primary);
+      transform: none;
+      box-shadow: none;
+      background: none;
+    }
+
+    /* ==============================
+       MENSAGENS DE ALERTA
+    ============================== */
+    .mensagem {
+      display: none;
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .mensagem.erro {
+      display: block;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .mensagem.sucesso {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    /* ==============================
+       BOTÃO PRINCIPAL
+    ============================== */
+    #btnLogin {
+      width: 100%;
+      padding: 13px;
+      margin-top: 4px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+      font-family: inherit;
+    }
+
+    #btnLogin:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(109, 40, 217, .25);
+    }
+
+    #btnLogin:disabled {
+      background: #a78bfa;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .footer-hint {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
 </head>
 
 <body>
 
   <main class="container-index">
 
-    <h2>🏥 Sistema Hospitalar</h2>
+    <div class="logo-box">🏥</div>
 
+    <h2>Sistema Hospitalar</h2>
     <p>Acesse sua conta para continuar</p>
 
     <form id="formLogin">
@@ -30,14 +224,18 @@
         required
       >
 
-      <input
-        id="senha"
-        name="senha"
-        type="password"
-        placeholder="Senha"
-        autocomplete="current-password"
-        required
-      >
+      <div class="input-wrapper">
+        <input
+          id="senha"
+          name="senha"
+          type="password"
+          placeholder="Senha"
+          autocomplete="current-password"
+          style="padding-right: 40px;"
+          required
+        >
+        <button type="button" class="toggle-senha" onclick="alternarSenha()" title="Mostrar/Ocultar senha">👁️</button>
+      </div>
 
       <div
         id="mensagem"
@@ -51,6 +249,8 @@
 
     </form>
 
+    <div class="footer-hint">Hospital São João • Acesso Restrito</div>
+
   </main>
 
   <script>
@@ -59,6 +259,10 @@
     const campoSenha = document.getElementById("senha");
     const btnLogin = document.getElementById("btnLogin");
     const mensagem = document.getElementById("mensagem");
+
+    function alternarSenha() {
+      campoSenha.type = campoSenha.type === "password" ? "text" : "password";
+    }
 
     function mostrarMensagem(texto, tipo = "erro") {
       mensagem.textContent = texto;
@@ -106,10 +310,19 @@
           return;
         }
 
+        // Salva os dados do usuário no localStorage para exibir nas outras telas
+        if (data.nome || usuario) {
+          localStorage.setItem("hospital_user", JSON.stringify({
+            nome: data.nome || usuario,
+            tipo: data.tipo
+          }));
+        }
+
         const paginas = {
           triagem: "triagem.html",
           medico: "medico.html",
-          atendimento: "atendimento.html"
+          atendimento: "atendimento.html",
+          almoxarifado: "almoxarifado.html"
         };
 
         const destino = paginas[data.tipo];

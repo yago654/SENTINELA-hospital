@@ -5,7 +5,33 @@
 <title>Triagem</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-  .btn-tv{
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: #f0f4f8;
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  h2, h3 {
+    color: #0f4c81;
+    margin-top: 0;
+  }
+
+  .btn-tv {
     background-color: #28a745;
     color: white;
     border: none;
@@ -13,29 +39,39 @@
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
+    font-weight: 600;
     margin-left: 8px;
+    transition: background-color 0.2s;
   }
 
   .btn-tv:hover { background-color: #1e7e34; }
-  .pacientes-fila{
-    margin-bottom: 30px;
+
+  .pacientes-fila,
+  .paciente-fila {
+    margin-bottom: 26px;
     background: #f0f4ff;
     border-radius: 8px;
-    padding: 16px;
+    padding: 16px 18px;
     border: 1px solid #d0d8f0;
   }
 
-  .pacientes-fila h3 {
+  .pacientes-fila h3,
+  .paciente-fila h3 {
     margin-top: 0;
-    color: #333;
+    margin-bottom: 12px;
+    color: #0f4c81;
     display: flex;
     justify-content: space-between;
-}
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 
-  .pacientes-fila h3 span{
+  .pacientes-fila h3 span,
+  .paciente-fila h3 span {
     font-size: 13px;
     font-weight: normal;
-    color: #666;
+    color: #5a6a7e;
   }
 
   .fila-item {
@@ -44,26 +80,106 @@
     justify-content: space-between;
     background: white;
     border-radius: 6px;
-    padding: 10px 14px;
+    padding: 12px 16px;
     margin-bottom: 8px;
     border: 1px solid #dce4ff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
   }
 
-  .fila-item strong { font-size: 15px; }
-  .fila-item small { color: #888; font-size: 12px;}
+  .fila-item strong {
+    font-size: 15px;
+    color: #1e293b;
+  }
+
+  .fila-item small {
+    color: #64748b;
+    font-size: 12px;
+  }
+
   .btn-abrir-tv {
     display: inline-block;
     background: #17a2b8;
     color: white;
-    padding: 8px 14px;
-    border-radius: 5px;
+    padding: 10px 16px;
+    border-radius: 6px;
     font-size: 14px;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
     border: none;
+    transition: background 0.2s;
   }
 
   .btn-abrir-tv:hover { background: #117a8b; }
+
+  /* Campos do formulário de triagem */
+  input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #f8fafc;
+    color: #2c3e50;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0f4c81;
+    background-color: #ffffff;
+  }
+
+  textarea {
+    min-height: 85px;
+    resize: vertical;
+  }
+
+  /* Resultado da classificação de risco */
+  #resultado {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  #resultado:empty {
+    display: none;
+  }
+
+  .vermelho, .Vermelho {
+    background-color: #dc3545;
+    color: #ffffff;
+  }
+
+  .amarelo, .Amarelo {
+    background-color: #ffc107;
+    color: #212529;
+  }
+
+  .verde, .Verde {
+    background-color: #28a745;
+    color: #ffffff;
+  }
+
+  /* Botão principal de salvar triagem */
+  button[onclick="salvar()"] {
+    background-color: #0f4c81;
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  button[onclick="salvar()"]:hover {
+    background-color: #0a355c;
+  }
 </style>
 </head>
 
@@ -321,9 +437,6 @@ Salvar Triagem
             resultado.textContent = erro.message;
         }
     }
-</script>
-
-
 </script>
 
 </body>
